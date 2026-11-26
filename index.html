@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Dhwani Sr. — Creative Learning Hub</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#fbf6ec;--card:#fffdf8;--text:#231f3a;--line:#eadfca;--line2:#d9cdb4;--muted:#6d6684;--accent:#6a4cff;--soft:#f3ecdc;--soft2:#ece3ee;--link:#4a35d6;--shadowa:.9;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  @media (prefers-color-scheme:dark){:root{--bg:#15132a;--card:#1e1b38;--text:#f1eefc;--line:#332f58;--line2:#463f78;--muted:#a9a3c9;--accent:#8d77ff;--soft:#28244a;--soft2:#332f58;--link:#a99bff;color-scheme:dark}}
+  html{background:var(--bg)}
+  body{max-width:1050px;margin:0 auto;padding:18px 16px 60px;font:16px/1.5 Outfit,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+  h2{margin:0 0 14px;font-size:1.55rem;display:flex;align-items:center;gap:12px}
+  h2::before{counter-increment:sec;content:counter(sec);flex:none;width:36px;height:36px;border-radius:50% 50% 50% 8px;background:var(--c);color:#231f3a;display:grid;place-items:center;font:800 1rem Fraunces,serif}
+  h3{margin:18px 0 8px}
+  body{counter-reset:sec}
+  .hero{border-radius:26px;overflow:hidden;background:var(--card);border:2px solid var(--text);box-shadow:8px 8px 0 #ff6a4d;margin:8px 0 28px}
+  .banner{position:relative;background:#1d1a3d;color:#fff;min-height:230px;display:flex;align-items:flex-end}
+  .banner svg{position:absolute;inset:0;width:100%;height:100%}
+  .banner .t{position:relative;padding:22px 24px;background:linear-gradient(0deg,#1d1a3dee 55%,transparent)}
+  .banner h1{margin:0;font-size:clamp(1.9rem,5.5vw,3.3rem);line-height:1.05;font-weight:800}
+  .banner h1 em{font-style:italic;color:#ffc233}
+  .banner p{margin:6px 0 0;color:#d6d0f5}
+  .controls{padding:18px 20px}
+  .card{position:relative;background:var(--card);border:2px solid var(--text);border-radius:20px;padding:20px;margin:26px 0;box-shadow:6px 6px 0 var(--c);animation:rise .5s both}
+  @media (prefers-color-scheme:dark){.card{border-color:var(--line2)}.hero{border-color:var(--line2)}}
+  section.card:nth-of-type(1){--c:#ffc233}section.card:nth-of-type(2){--c:#12b5a6}section.card:nth-of-type(3){--c:#ff9a6a}section.card:nth-of-type(4){--c:#b59cff}section.card:nth-of-type(5){--c:#ff6fae}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  @media (prefers-reduced-motion:reduce){.card,.spin{animation:none}}
+  .spin{transform-origin:760px 110px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+  .muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+  .field{flex:1;min-width:155px}
+  label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px}
+  input,select,textarea,button{font:inherit;padding:10px 12px;border-radius:12px}
+  input,select,textarea{width:100%;border:2px solid var(--line2);background:var(--card);color:var(--text)}
+  input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 40%,transparent);border-color:var(--accent)}
+  textarea{min-height:85px;resize:vertical}
+  button{border:2px solid var(--text);background:var(--accent);color:#fff;cursor:pointer;font-weight:600;box-shadow:3px 3px 0 var(--text);transition:transform .12s,box-shadow .12s}
+  button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--text)}button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--text)}
+  button.secondary{background:var(--soft2);color:var(--text)}
+  @media (prefers-color-scheme:dark){button,button:hover,button:active{border-color:var(--line2);box-shadow:3px 3px 0 #000}}
+  .status{min-height:1.2em;color:var(--accent);font-weight:600;margin:6px 0 0}
+  .resource,.log,.lesson{padding:14px 0;border-bottom:2px dashed var(--line)}
+  .resource:last-child,.log:last-child,.lesson:last-child{border-bottom:0}
+  .resource strong{font:700 1.1rem Fraunces,serif}
+  .tag{display:inline-block;background:var(--soft);border-radius:99px;padding:3px 11px;font-size:.8rem;font-weight:600;color:var(--text);margin-left:6px}
+  .tag[data-sw="Illustrator"]{background:#ff9a1f;color:#2a1600}.tag[data-sw="Photoshop"]{background:#2d8cff;color:#fff}
+  .tag[data-sw="Premiere Pro"]{background:#9b5cff;color:#fff}.tag[data-sw="DaVinci Resolve"]{background:#e8445a;color:#fff}.tag[data-sw="General"]{background:#12b5a6;color:#042b27}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .stat{background:var(--soft);padding:14px;border-radius:14px;border-top:6px solid #ffc233}
+  .stat:nth-child(2){border-color:#12b5a6}.stat:nth-child(3){border-color:#ff6fae}.stat:nth-child(4){border-color:#2d8cff}.stat:nth-child(5){border-color:#9b5cff}
+  .stat strong{display:block;font:800 1.35rem Fraunces,serif}
+  .hide{display:none!important}
+  a{color:var(--link);overflow-wrap:anywhere;font-weight:600}
+  .sync{font-size:.85rem}
+  .tag.warn{background:#f6d9d3;color:#8a2b1c}.tag.ok{background:#d5ecdc;color:#1d5a37}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="banner"><svg viewBox="0 0 900 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a4d"/><stop offset="1" stop-color="#ffc233"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6a4cff"/><stop offset="1" stop-color="#2d8cff"/></linearGradient></defs>
+  <circle cx="760" cy="95" r="95" fill="url(#g1)"/>
+  <circle cx="835" cy="140" r="85" fill="url(#g2)" style="mix-blend-mode:screen" opacity=".9"/>
+  <polygon points="640,205 700,100 760,205" fill="#12b5a6" opacity=".9"/>
+  <g class="spin"><path d="M760 20l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="#fff" opacity=".85"/></g>
+  <path d="M470 190C540 40 600 40 650 120S740 210 880 150" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#ffc233" stroke-width="2" fill="none"><path d="M540 78l-36 -28M600 70l30 -34"/></g>
+  <g fill="#ffc233"><circle cx="504" cy="50" r="5"/><circle cx="630" cy="36" r="5"/></g>
+  <g fill="#1d1a3d" stroke="#fff" stroke-width="3"><rect x="463" y="183" width="14" height="14"/><rect x="535" y="71" width="14" height="14"/><rect x="595" y="63" width="14" height="14"/><rect x="643" y="113" width="14" height="14"/></g>
+  <path d="M60 36q60-30 130 0t130 0" fill="none" stroke="#ff6fae" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+  <path d="M60 64q60-30 130 0t130 0" fill="none" stroke="#12b5a6" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+  <g><circle cx="880" cy="28" r="9" fill="#ff6fae"/><circle cx="852" cy="28" r="9" fill="#ffc233"/><circle cx="824" cy="28" r="9" fill="#12b5a6"/><circle cx="796" cy="28" r="9" fill="#9b5cff"/></g>
+</svg>
+    <div class="t"><h1>Dhwani Sr.<br><em>Creative Learning Hub</em></h1>
+    <p>Illustrator · Photoshop · Premiere Pro · DaVinci Resolve — CHRIST University, Central Campus · after 4:00 PM</p></div>
+  </div>
+  <div class="controls">
+  <div class="row">
+    <div class="field">
+      <label for="role">Open as</label>
+      <select id="role">
+        <option value="student">Student — Dhwani</option>
+        <option value="tutor">Tutor</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="month">Report month</label>
+      <input id="month" type="month">
+    </div>
+    <div class="field">
+      <label for="whatsapp">Tutor WhatsApp number</label>
+      <input id="whatsapp" type="tel" value="8590795397" placeholder="Country code + number">
+    </div>
+    <div class="field tutorOnly hide"><label for="pin">Tutor PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="Set a PIN"></div>
+    <button id="saveSettings" class="secondary">Save settings</button>
+  </div>
+  <p class="muted">Add the country calling code to the WhatsApp number. WhatsApp opens with a prepared message; the user taps Send.</p>
+  <p id="status" class="status" aria-live="polite"></p>
+  <p id="sync" class="muted sync"></p>
+  </div>
+</header>
+
+<section class="card">
+  <h2>After-class study plan</h2>
+  <div class="grid">
+    <div class="stat"><strong>4:00–4:30</strong><span>Break / transition</span></div>
+    <div class="stat"><strong>4:30–5:15</strong><span>Watch assigned lesson</span></div>
+    <div class="stat"><strong>5:15–5:30</strong><span>Short break</span></div>
+    <div class="stat"><strong>5:30–6:30</strong><span>Practice and create</span></div>
+    <div class="stat"><strong>End of session</strong><span>Submit learning log</span></div>
+  </div>
+  <p class="muted">Times are a suggested starting routine; adjust them to fit Dhwani’s timetable.</p>
+</section>
+
+<section class="card">
+  <h2>Attendance</h2>
+  <p id="attendanceState" class="muted">Not signed in.</p>
+  <div class="row">
+    <button id="signIn">Sign in</button>
+    <button id="signOut" class="secondary">Sign out</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Learning resources</h2>
+  <div id="resourceList"></div>
+  <form id="resourceForm" class="tutorOnly hide">
+    <h3>Add a lesson or link</h3>
+    <div class="row">
+      <div class="field"><label for="lessonTitle">Lesson title</label><input id="lessonTitle" required placeholder="e.g. Pen tool basics"></div>
+      <div class="field"><label for="software">Software / topic</label>
+        <select id="software">
+          <option>Illustrator</option><option>Photoshop</option>
+          <option>Premiere Pro</option><option>DaVinci Resolve</option><option>General</option>
+        </select>
+      </div>
+      <div class="field"><label for="dueDate">Due date</label><input id="dueDate" type="date"></div>
+    </div>
+    <p><label for="lessonUrl">YouTube or lesson URL</label><input id="lessonUrl" type="url" placeholder="https://…" required></p>
+    <p><label for="lessonInstructions">Instructions</label><textarea id="lessonInstructions" placeholder="What should Dhwani watch or practice?"></textarea></p>
+    <button>Add lesson</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Daily learning log</h2>
+  <form id="logForm">
+    <div class="row">
+      <div class="field"><label for="logDate">Date</label><input id="logDate" type="date" required></div>
+      <div class="field"><label for="logSoftware">Software practiced</label>
+        <select id="logSoftware">
+          <option>Illustrator</option><option>Photoshop</option>
+          <option>Premiere Pro</option><option>DaVinci Resolve</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label for="minutes">Practice minutes</label><input id="minutes" type="number" min="0" step="5" value="45" required></div>
+    </div>
+    <p><label for="learned">What did you learn today?</label><textarea id="learned" required placeholder="Write the skills or ideas you learned"></textarea></p>
+    <p><label for="workMade">What did you make or practice?</label><textarea id="workMade" placeholder="Describe the exercise or add a project link"></textarea></p>
+    <p><label for="challenge">What was difficult, and what will you do next?</label><textarea id="challenge" placeholder="Optional reflection"></textarea></p>
+    <button>Submit learning log</button>
+  </form>
+  <div id="logList"></div>
+</section>
+
+<section class="card">
+  <h2>Monthly report</h2>
+  <div id="report"></div>
+  <div class="tutorOnly hide">
+    <h3>Tutor monthly grade</h3>
+    <div class="row">
+      <div class="field"><label for="grade">Grade / score</label><input id="grade" placeholder="e.g. 86/100 or A"></div>
+      <div class="field"><label for="feedback">Tutor feedback / next goals</label><input id="feedback" placeholder="Short feedback and next steps"></div>
+      <button id="saveGrade">Save monthly feedback</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const KEY = "dhwani-creative-learning-hub-v1";
+  const $ = id => document.getElementById(id);
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $("month").value = today.slice(0,7);
+  $("logDate").value = today;
+
+  let data;
+  try {
+    data = JSON.parse(localStorage.getItem(KEY)) ||
+      {resources:[], logs:[], attendance:[], grades:{}, whatsapp:"8590795397"};
+  } catch {
+    data = {resources:[], logs:[], attendance:[], grades:{}, whatsapp:"8590795397"};
+  }
+  data.resources ||= [];
+  data.logs ||= [];
+  data.attendance ||= [];
+  data.grades ||= {};
+  data.pin ||= "1234";
+  $("whatsapp").value = data.whatsapp || "8590795397";
+
+  let dbDoc = null;
+  const setSync = t => { $("sync").textContent = t; };
+  function save(message="Saved") {
+    data.whatsapp = $("whatsapp").value.trim();
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+    if (dbDoc) dbDoc.set(JSON.parse(JSON.stringify(data)))
+      .then(() => setSync("Synced — tutor and student see the same data."))
+      .catch(() => setSync("Could not sync (you may need edit access). Saved on this device only."));
+    $("status").textContent = message;
+    clearTimeout(save.timer);
+    save.timer = setTimeout(() => $("status").textContent="", 1800);
+  }
+  function when(iso) {
+    return new Date(iso).toLocaleString([], {
+      year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"
+    });
+  }
+  function minutesText(n) {
+    n = Number(n)||0;
+    return `${Math.floor(n/60)}h ${n%60}m`;
+  }
+  const localMonth = iso => { const d=new Date(iso); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,7); };
+  function monthRecords() {
+    const m = $("month").value;
+    return {
+      logs:data.logs.filter(x => x.date.startsWith(m)),
+      attendance:data.attendance.filter(x => localMonth(x.in)===m)
+    };
+  }
+  function notifyWhatsApp(message) {
+    const number = $("whatsapp").value.replace(/\D/g,"");
+    if (!number) {
+      alert("Enter the tutor's WhatsApp number with country calling code.");
+      return;
+    }
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`,
+      "_blank","noopener,noreferrer");
+  }
+
+  function renderResources() {
+    const box = $("resourceList");
+    box.replaceChildren();
+    if (!data.resources.length) {
+      const p = document.createElement("p");
+      p.className="muted";
+      p.textContent="No lessons added yet. The tutor can add lesson links below.";
+      box.append(p);
+    }
+    data.resources.forEach((r,index) => {
+      const item = document.createElement("div");
+      item.className="resource";
+      const title = document.createElement("strong");
+      title.textContent=r.title;
+      const tag = document.createElement("span");
+      tag.className="tag";
+      tag.textContent=r.software;
+      tag.dataset.sw=r.software;
+      const details = document.createElement("p");
+      details.className="muted";
+      details.textContent=[r.instructions,r.due ? `Due: ${r.due}` : ""].filter(Boolean).join(" · ");
+      const status=document.createElement("span");
+      status.className="tag "+(r.done?"ok":(r.due&&r.due<today?"warn":""));
+      status.style.marginLeft="6px";
+      status.textContent=r.done?"Done":(r.due&&r.due<today?"Overdue":"To do");
+      const link = document.createElement("a");
+      link.href=r.url;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="Open lesson link";
+      item.append(title,tag,status,details,link);
+      const done=document.createElement("button");
+      done.className="secondary";
+      done.style.marginLeft="12px";
+      done.textContent=r.done?"Undo done":"Mark done";
+      done.onclick=()=>{r.done=!r.done;save(r.done?"Lesson marked done":"Lesson reopened");renderResources();};
+      item.append(done);
+      if ($("role").value==="tutor") {
+        const del=document.createElement("button");
+        del.className="secondary";
+        del.style.marginLeft="12px";
+        del.textContent="Remove";
+        del.onclick=()=>{data.resources.splice(index,1);save("Lesson removed");renderResources();};
+        item.append(del);
+      }
+      box.append(item);
+    });
+  }
+
+  function renderLogs() {
+    const box=$("logList");
+    box.replaceChildren();
+    const items=data.logs.slice().sort((a,b)=>b.created.localeCompare(a.created));
+    if (!items.length) return;
+    const h=document.createElement("h3");
+    h.textContent="Recent learning logs";
+    box.append(h);
+    items.slice(0,12).forEach(log=>{
+      const item=document.createElement("div");
+      item.className="log";
+      const title=document.createElement("strong");
+      title.textContent=`${log.date} · ${log.software} · ${minutesText(log.minutes)}`;
+      const learned=document.createElement("p");
+      learned.textContent=`Learned: ${log.learned}`;
+      item.append(title,learned);
+      if(log.workMade){const p=document.createElement("p");p.textContent=`Practice/work: ${log.workMade}`;item.append(p);}
+      if(log.challenge){const p=document.createElement("p");p.textContent=`Reflection / next step: ${log.challenge}`;item.append(p);}
+      if ($("role").value==="tutor") {
+        const del=document.createElement("button");
+        del.className="secondary";
+        del.textContent="Delete log";
+        del.onclick=()=>{ if(!confirm("Delete this log?")) return; data.logs.splice(data.logs.indexOf(log),1);save("Log deleted");renderLogs();renderReport(); };
+        item.append(del);
+      }
+      box.append(item);
+    });
+  }
+
+  function renderAttendance() {
+    const open=data.attendance.find(x=>!x.out);
+    $("attendanceState").textContent=open
+      ? `Signed in at ${when(open.in)}`
+      : "Not signed in.";
+  }
+
+  function renderReport() {
+    const {logs,attendance}=monthRecords();
+    const totalMins=logs.reduce((s,x)=>s+(Number(x.minutes)||0),0);
+    const closed=attendance.filter(x=>x.out);
+    const totalAttendanceMins=closed.reduce((s,x)=>s+
+      Math.max(0,(new Date(x.out)-new Date(x.in))/60000),0);
+    const softwareCounts={};
+    logs.forEach(x=>softwareCounts[x.software]=(softwareCounts[x.software]||0)+1);
+    const grade=data.grades[$("month").value]||{};
+    const report=$("report");
+    report.replaceChildren();
+
+    const stats=document.createElement("div");
+    stats.className="grid";
+    [
+      ["Learning logs",logs.length],
+      ["Practice time",minutesText(totalMins)],
+      ["Attendance sessions",attendance.length],
+      ["Signed-in time",minutesText(totalAttendanceMins)]
+    ].forEach(([label,value])=>{
+      const card=document.createElement("div");
+      card.className="stat";
+      const strong=document.createElement("strong");
+      strong.textContent=value;
+      const text=document.createElement("span");
+      text.textContent=label;
+      card.append(strong,text);
+      stats.append(card);
+    });
+    report.append(stats);
+
+    const byTool=document.createElement("p");
+    byTool.className="muted";
+    byTool.textContent=Object.keys(softwareCounts).length
+      ? "Logs by software: "+Object.entries(softwareCounts).map(([k,v])=>`${k}: ${v}`).join(" · ")
+      : "No learning logs for this month yet.";
+    report.append(byTool);
+
+    const gradeLine=document.createElement("p");
+    gradeLine.innerHTML="";
+    gradeLine.textContent=grade.score
+      ? `Tutor grade: ${grade.score}${grade.feedback ? " · Feedback: "+grade.feedback : ""}`
+      : "No tutor grade saved for this month yet.";
+    report.append(gradeLine);
+
+    const exportButton=document.createElement("button");
+    exportButton.className="secondary";
+    exportButton.textContent="Export monthly report CSV";
+    exportButton.onclick=exportCsv;
+    report.append(exportButton);
+    const wa=document.createElement("button");
+    wa.style.marginLeft="10px";
+    wa.textContent="Send summary on WhatsApp";
+    wa.onclick=()=>notifyWhatsApp(`Dhwani Sr. — ${$("month").value} report: ${logs.length} logs, ${minutesText(totalMins)} practice, ${attendance.length} sessions.`+(grade.score?` Grade: ${grade.score}.`:""));
+    report.append(wa);
+
+    $("grade").value=grade.score||"";
+    $("feedback").value=grade.feedback||"";
+  }
+
+  function exportCsv() {
+    const {logs,attendance}=monthRecords();
+    const rows=[["Record","Date","Software / status","Minutes","Details"]];
+    logs.forEach(x=>rows.push(["Learning log",x.date,x.software,x.minutes,
+      `Learned: ${x.learned}; Work: ${x.workMade}; Next: ${x.challenge}`]));
+    attendance.forEach(x=>rows.push(["Attendance",x.in.slice(0,10),"Sign in/out",
+      x.out?Math.round((new Date(x.out)-new Date(x.in))/60000):"",
+      `In: ${when(x.in)}; Out: ${x.out?when(x.out):"Still signed in"}`]));
+    const g=data.grades[$("month").value]||{};
+    rows.push(["Tutor grade",$("month").value,"Grade","",`${g.score||""} ${g.feedback||""}`]);
+    const csv=rows.map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");
+    const name=`dhwani-report-${$("month").value}.csv`;
+    (async()=>{
+      try {
+        const dl=await window.claude?.use?.("downloads");
+        if(dl){ await dl.save({filename:name,data:csv}); return; }
+      } catch {}
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+      a.download=name;
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    })();
+  }
+
+  $("resourceForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const url=$("lessonUrl").value.trim();
+    if(!/^https?:\/\//i.test(url)) return alert("Enter a valid link beginning with http:// or https://");
+    data.resources.push({
+      title:$("lessonTitle").value.trim(),software:$("software").value,
+      due:$("dueDate").value,url,instructions:$("lessonInstructions").value.trim()
+    });
+    e.target.reset();
+    save("Lesson added");
+    renderResources();
+  });
+
+  $("logForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const log={
+      date:$("logDate").value,software:$("logSoftware").value,
+      minutes:Number($("minutes").value),learned:$("learned").value.trim(),
+      workMade:$("workMade").value.trim(),challenge:$("challenge").value.trim(),
+      created:new Date().toISOString()
+    };
+    data.logs.push(log);
+    save("Learning log submitted");
+    e.target.reset();
+    $("logDate").value=today;
+    $("minutes").value=45;
+    renderLogs();
+    renderReport();
+  });
+
+  $("signIn").onclick=()=>{
+    if(data.attendance.some(x=>!x.out)) return alert("Already signed in.");
+    const t=new Date().toISOString();
+    data.attendance.push({in:t,out:null});
+    save("Signed in");
+    renderAttendance();renderReport();
+    notifyWhatsApp(`Dhwani Sr. signed in at ${when(t)}.`);
+  };
+  $("signOut").onclick=()=>{
+    const session=data.attendance.find(x=>!x.out);
+    if(!session) return alert("Not signed in yet.");
+    session.out=new Date().toISOString();
+    save("Signed out");
+    renderAttendance();renderReport();
+    notifyWhatsApp(`Dhwani Sr. signed out at ${when(session.out)}.`);
+  };
+
+  $("saveGrade").onclick=()=>{
+    if($("role").value!=="tutor") return;
+    data.grades[$("month").value]={
+      score:$("grade").value.trim(),
+      feedback:$("feedback").value.trim()
+    };
+    save("Monthly grade saved");
+    renderReport();
+  };
+  $("saveSettings").onclick=()=>{
+    if($("role").value==="tutor"&&$("pin").value.trim()) data.pin=$("pin").value.trim();
+    save("Settings saved");
+  };
+  $("whatsapp").addEventListener("change",()=>{data.whatsapp=$("whatsapp").value.trim();save();});
+  $("month").addEventListener("change",renderReport);
+  let lastRole="student";
+  $("role").addEventListener("change",()=>{
+    if($("role").value==="tutor"){
+      const p=prompt("Enter tutor PIN");
+      if(p!==data.pin){ if(p!==null) alert("Incorrect PIN."); $("role").value="student"; return; }
+      $("pin").value=data.pin;
+    }
+    lastRole=$("role").value;
+    document.querySelectorAll(".tutorOnly").forEach(el=>
+      el.classList.toggle("hide",$("role").value!=="tutor"));
+    renderResources();
+    renderLogs();
+    renderReport();
+  });
+
+  function renderAll(){ renderResources(); renderLogs(); renderAttendance(); renderReport(); }
+  renderAll();
+
+  // Shared sync between student and tutor devices (published page only)
+  (async()=>{
+    setSync("Saved on this device only.");
+    try {
+      const db=await window.claude?.use?.("db");
+      if(!db) return;
+      const ref=db.doc("hub/main");
+      let seeded=false;
+      ref.onSnapshot(snap=>{
+        if(snap.metadata && snap.metadata.hasPendingWrites) return;
+        dbDoc=ref;
+        if(snap.exists){
+          const d=snap.data()||{};
+          data={resources:[],logs:[],attendance:[],grades:{},pin:"1234",...d};
+          $("whatsapp").value=data.whatsapp||"8590795397";
+          try{localStorage.setItem(KEY,JSON.stringify(data));}catch{}
+          renderAll();
+          setSync("Synced — tutor and student see the same data.");
+        } else if(!seeded){
+          seeded=true; save("Ready");
+        }
+      },()=>setSync("Sync unavailable. Saved on this device only."));
+    } catch { setSync("Sync unavailable. Saved on this device only."); }
+  })();
+})();
+</script>
+</body>
+</html>
